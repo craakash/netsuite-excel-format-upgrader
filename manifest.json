@@ -3,7 +3,7 @@
   "name": "NetSuite Excel Format Upgrader",
   "version": "2.2.0",
   "version_name": "2.2.0",
-  "description": "Automatically converts NetSuite Excel exports from legacy .xls (XML SpreadsheetML 2003) to modern .xlsx format. Works on list views, saved searches, unsaved searches, and reports.",
+  "description": "Converts NetSuite Excel exports from legacy .xls (XML SpreadsheetML) to modern .xlsx format automatically.",
   "permissions": [
     "declarativeNetRequest",
     "declarativeNetRequestFeedback"
