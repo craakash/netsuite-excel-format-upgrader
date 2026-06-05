@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["csv_xls"],
+            "addOrReplaceParams": [
+              { "key": "csv_xlsx", "value": "T" }
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "csv_xls=T",
+      "domains": ["netsuite.com", "app.netsuite.com"],
+      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["exporttype"],
+            "addOrReplaceParams": [
+              { "key": "exporttype", "value": "EXCEL_2007" }
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "exporttype=EXCEL_2003",
+      "domains": ["netsuite.com", "app.netsuite.com"],
+      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["exporttype"],
+            "addOrReplaceParams": [
+              { "key": "exporttype", "value": "EXCEL_2007" }
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "exporttype=EXCEL",
+      "domains": ["netsuite.com", "app.netsuite.com"],
+      "resourceTypes": ["main_frame", "sub_frame", "xmlhttprequest"]
+    }
+  }
+]

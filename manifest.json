@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "NetSuite Excel Format Upgrader",
+  "version": "2.2.0",
+  "version_name": "2.2.0",
+  "description": "Automatically converts NetSuite Excel exports from legacy .xls (XML SpreadsheetML 2003) to modern .xlsx format. Works on list views, saved searches, unsaved searches, and reports.",
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback"
+  ],
+  "host_permissions": [
+    "*://*.netsuite.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.netsuite.com/*"
+      ],
+      "js": [
+        "scripts/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "lib/xlsx.full.min.js",
+        "scripts/page-hook.js"
+      ],
+      "matches": [
+        "*://*.netsuite.com/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NetSuite Excel Format Upgrader"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "minimum_chrome_version": "110",
+  "author": "Aakash Chavan Ravindranath",
+  "homepage_url": "https://github.com/craakash/netsuite-excel-format-upgrader"
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 320px; padding: 20px; background: #fff; color: #1a1a1a;
+    }
+    .header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .header img { width: 36px; height: 36px; }
+    .header h2 { font-size: 15px; font-weight: 600; line-height: 1.2; }
+    .header .ver { font-size: 11px; color: #1e6e38; font-weight: 500; }
+    p { font-size: 12px; color: #555; line-height: 1.5; margin-bottom: 14px; }
+    .rules { display: flex; flex-direction: column; gap: 8px; }
+    .rule {
+      background: #f8faf8; border: 1px solid #e8f0e8; border-radius: 8px;
+      padding: 10px 12px; font-size: 11px;
+    }
+    .rule-title { font-weight: 600; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .rule-desc { color: #666; line-height: 1.4; }
+    .badge {
+      display: inline-block; padding: 1px 6px; border-radius: 4px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.3px;
+    }
+    .badge-green { background: #e6f4ea; color: #1e6e38; }
+    .badge-blue { background: #e8f0fe; color: #1a73e8; }
+    .flow {
+      display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 11px;
+    }
+    .old { color: #c5221f; text-decoration: line-through; font-family: monospace; }
+    .new { color: #1e6e38; font-weight: 600; font-family: monospace; }
+    .arrow { color: #999; }
+    footer {
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid #eee;
+      font-size: 10px; color: #aaa; display: flex; justify-content: space-between;
+    }
+    footer a { color: #1e6e38; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icon48.png" alt="">
+    <div>
+      <h2>NetSuite Excel Upgrader</h2>
+      <span class="ver">v2.2.0 — Active</span>
+    </div>
+  </div>
+
+  <p>Converts all NetSuite Excel exports from legacy XML SpreadsheetML (.xls) to modern .xlsx format.</p>
+
+  <div class="rules">
+    <div class="rule">
+      <div class="rule-title">
+        Transaction Lists
+        <span class="badge badge-green">CONVERTED</span>
+      </div>
+      <div class="rule-desc">Payments, Invoices, Bills, Purchase Orders, etc. Intercepts the download and converts via SheetJS.</div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-title">
+        Saved &amp; Unsaved Searches
+        <span class="badge badge-blue">REDIRECTED</span>
+      </div>
+      <div class="rule-desc">Rewrites export links to request .xlsx directly from NetSuite.</div>
+      <div class="flow">
+        <span class="old">csv_xls=T</span>
+        <span class="arrow">&rarr;</span>
+        <span class="new">csv_xlsx=T</span>
+      </div>
+    </div>
+
+    <div class="rule">
+      <div class="rule-title">
+        Reports
+        <span class="badge badge-blue">REDIRECTED</span>
+      </div>
+      <div class="rule-desc">Network-level redirect for report export parameters.</div>
+      <div class="flow">
+        <span class="old">EXCEL_2003</span>
+        <span class="arrow">&rarr;</span>
+        <span class="new">EXCEL_2007</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Powered by SheetJS &middot; No data collected</span>
+    <a href="https://github.com/craakash/netsuite-excel-format-upgrader" target="_blank">GitHub</a>
+  </footer>
+</body>
+</html>

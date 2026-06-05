@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Build artifacts
+*.zip
+*.crx
+*.pem
+
+# Node modules (if using build tools)
+node_modules/
+package-lock.json
